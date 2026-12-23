@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "_macros.html" import post_card %}
+{% block title %}{{ post['title'] }}{% endblock %}
+{% block content %}
+{{ post_card(post, full=True) }}
+<section class="card">
+  <h3>Commentaires (<span class="comment-count">{{ comments|length }}</span>)</h3>
+  <div id="comments">
+    {% for c in comments %}
+    <div class="comment" data-id="{{ c['id'] }}">
+      <strong>{{ c['full_name'] }}</strong> <span class="muted">{{ c['created_at'][:16] }}</span>
+      <p class="content">{{ c['content'] }}</p>
+      {% if c['user_id'] == user['id'] or 'admin' in perms %}<button class="btn btn-danger del-comment" data-id="{{ c['id'] }}" type="button">Supprimer</button>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  <form id="comment-form" data-id="{{ post['id'] }}">
+    <label>Votre commentaire<textarea name="content" rows="3" maxlength="1000" required></textarea></label>
+    <p class="error-text" id="comment-error"></p>
+    <button class="btn btn-accent" type="submit">Commenter</button>
+  </form>
+</section>
+{% endblock %}

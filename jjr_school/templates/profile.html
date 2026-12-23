@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Mon profil{% endblock %}
+{% block content %}
+<h2>Mon profil</h2>
+<div class="card">
+  <p><strong>{{ user['full_name'] }}</strong> (@{{ user['username'] }})<br>{{ user['email'] }}</p>
+  <p>Autorisations : {% if perms %}{% for s in perms|sort %}<span class="badge {{ s }}">{{ SCOPE_LABELS[s] }}</span> {% endfor %}{% else %}aucune{% endif %}</p>
+</div>
+<div class="grid-2">
+<div class="card"><h3>Activer un code</h3>
+  <form method="post" action="{{ url_for('activate_code') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Service<select name="scope"><option value="finance">Finance</option><option value="direction">Direction</option><option value="admin">Administrateur</option></select></label>
+    <label>Code<input type="password" name="code" required autocomplete="off" maxlength="64"></label>
+    <button class="btn btn-accent" type="submit">Activer</button>
+  </form></div>
+<div class="card"><h3>Changer le mot de passe</h3>
+  <form method="post" action="{{ url_for('change_password') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Ancien mot de passe<input type="password" name="old" required autocomplete="current-password"></label>
+    <label>Nouveau mot de passe<input type="password" name="new" required minlength="8" autocomplete="new-password"></label>
+    <label>Confirmation<input type="password" name="new2" required autocomplete="new-password"></label>
+    <button class="btn btn-accent" type="submit">Modifier</button>
+  </form></div>
+</div>
+{% endblock %}

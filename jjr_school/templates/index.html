@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "_macros.html" import post_card %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Bienvenue sur le portail de l'etablissement</h1>
+    <p>Retrouvez en un seul endroit les informations financieres et les communications officielles de la direction.</p>
+    <div class="hero-actions">
+      {% if user %}<a class="btn btn-accent" href="{{ url_for('posts') }}">Voir les publications</a>
+      {% else %}<a class="btn btn-accent" href="{{ url_for('register') }}">Creer un compte</a>
+      <a class="btn btn-light" href="{{ url_for('login') }}">Se connecter</a>{% endif %}
+    </div>
+  </div>
+  <div class="placeholder" role="img" aria-label="Emplacement reserve pour une photo de l'etablissement">Photo de l'etablissement<br><small>Emplacement reserve</small></div>
+</section>
+<section class="grid-2">
+  <div class="card"><span class="badge finance">Finance</span><h3>Informations financieres</h3><p>Frais de scolarite, echeances et avis du service financier.</p></div>
+  <div class="card"><span class="badge direction">Direction</span><h3>Communications de la direction</h3><p>Annonces officielles, calendrier scolaire et decisions.</p></div>
+</section>
+<section class="stats">
+  <div><strong>{{ stats.users }}</strong><span>Comptes</span></div>
+  <div><strong>{{ stats.posts }}</strong><span>Publications</span></div>
+</section>
+{% if user and latest %}<h2>Dernieres publications</h2>{% for p in latest %}{{ post_card(p) }}{% endfor %}{% endif %}
+{% endblock %}

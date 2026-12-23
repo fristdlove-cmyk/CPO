@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% from "_macros.html" import post_card %}
+{% block title %}Publications{% endblock %}
+{% block content %}
+<h2>Publications</h2>
+<div class="tabs">
+  <a class="{{ 'active' if not current }}" href="{{ url_for('posts') }}">Toutes</a>
+  <a class="{{ 'active' if current=='finance' }}" href="{{ url_for('posts', service='finance') }}">Finance</a>
+  <a class="{{ 'active' if current=='direction' }}" href="{{ url_for('posts', service='direction') }}">Direction</a>
+</div>
+{% for p in posts %}{{ post_card(p) }}{% else %}<p class="muted">Aucune publication pour le moment.</p>{% endfor %}
+{% endblock %}

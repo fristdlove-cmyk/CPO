@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "_macros.html" import post_card %}
+{% block title %}{{ svc['name'] }}{% endblock %}
+{% block content %}
+<section class="service-head {{ svc['slug'] }}">
+  <h2>Espace {{ svc['name'] }}</h2><p>{{ svc['description'] }}</p>
+</section>
+{% if can_publish %}
+<div class="card">
+  <h3>Nouvelle publication {{ svc['name'] }}</h3>
+  <form method="post" action="{{ url_for('publish', slug=svc['slug']) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Titre<input name="title" required minlength="3" maxlength="150"></label>
+    <label>Contenu<textarea name="content" rows="5" required minlength="10" maxlength="5000"></textarea></label>
+    <button class="btn btn-accent" type="submit">Publier</button>
+  </form>
+</div>
+{% else %}
+<p class="muted">Vous consultez cet espace en lecture seule. La publication necessite le code {{ svc['name'] }} (voir <a href="{{ url_for('profile') }}">votre profil</a>).</p>
+{% endif %}
+{% for p in posts %}{{ post_card(p) }}{% else %}<p class="muted">Aucune publication.</p>{% endfor %}
+{% endblock %}

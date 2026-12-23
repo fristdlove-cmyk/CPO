@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: jjr-ecole
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt && python init_db.py
+    startCommand: gunicorn app:app --workers 1 --threads 4 --bind 0.0.0.0:$PORT
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: SECRET_KEY
+        generateValue: true
+      - key: FINANCE_CODE
+        sync: false
+      - key: DIRECTION_CODE
+        sync: false
+      - key: ADMIN_CODE
+        sync: false
+      - key: DATABASE_PATH
+        value: /var/data/jjr.db
+    disk:
+      name: jjr-data
+      mountPath: /var/data
+      sizeGB: 1

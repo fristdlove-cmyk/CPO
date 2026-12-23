@@ -1,0 +1,21 @@
+{% macro post_card(p, full=False) %}
+<article class="card post" data-post="{{ p['id'] }}">
+  <div class="meta"><span class="badge {{ p['slug'] }}">{{ p['service_name'] }}</span>
+    <span>{{ p['author'] }} &middot; {{ p['created_at'][:16] }}</span></div>
+  <h3><a href="{{ url_for('post_detail', pid=p['id']) }}">{{ p['title'] }}</a></h3>
+  <p class="content">{% if full %}{{ p['content'] }}{% else %}{{ p['content'][:220] }}{% if p['content']|length > 220 %}...{% endif %}{% endif %}</p>
+  <div class="actions">
+    {% if user %}
+    <button class="btn btn-light like-btn {{ 'liked' if p['liked'] }}" data-id="{{ p['id'] }}" type="button">
+      &#9829; <span class="like-count">{{ p['likes'] }}</span></button>
+    {% else %}<span class="muted">&#9829; {{ p['likes'] }}</span>{% endif %}
+    <a class="muted" href="{{ url_for('post_detail', pid=p['id']) }}">&#128172; <span class="comment-count">{{ p['comments'] }}</span></a>
+    {% if user and ('admin' in perms or (p['author_id'] == user['id'] and p['slug'] in perms)) %}
+    <form method="post" action="{{ url_for('delete_post', pid=p['id']) }}" class="inline" data-confirm="Supprimer cette publication ?">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="back" value="{{ request.path }}">
+      <button class="btn btn-danger" type="submit">Supprimer</button></form>
+    {% endif %}
+  </div>
+</article>
+{% endmacro %}

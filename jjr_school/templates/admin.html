@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% from "_macros.html" import post_card %}
+{% block title %}Administration{% endblock %}
+{% block content %}
+<h2>Tableau de bord administrateur</h2>
+<section class="stats">
+  <div><strong>{{ stats.users }}</strong><span>Comptes</span></div>
+  <div><strong>{{ stats.finance }}</strong><span>Posts Finance</span></div>
+  <div><strong>{{ stats.direction }}</strong><span>Posts Direction</span></div>
+  <div><strong>{{ stats.comments }}</strong><span>Commentaires</span></div>
+  <div><strong>{{ stats.likes }}</strong><span>J'aime</span></div>
+</section>
+<h3>Codes d'autorisation</h3>
+<p class="muted">Les codes sont stockes sous forme hachee et ne sont jamais affiches. Un nouveau code s'applique aux prochaines activations ; les autorisations deja accordees restent en place (retirez-les ci-dessous si besoin).</p>
+<div class="grid-3">
+{% for c in codes %}
+<div class="card"><span class="badge {{ c['scope'] }}">{{ SCOPE_LABELS[c['scope']] }}</span>
+  <p class="muted">Modifie le {{ c['updated_at'][:16] }}</p>
+  <form method="post" action="{{ url_for('admin_codes') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="scope" value="{{ c['scope'] }}">
+    <label>Nouveau code<input type="password" name="new_code" required minlength="6" maxlength="64" autocomplete="off"></label>
+    <button class="btn btn-accent" type="submit">Changer</button>
+  </form></div>
+{% endfor %}
+</div>
+<h3>Utilisateurs</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Utilisateur</th><th>E-mail</th><th>Autorisations</th><th>Statut</th><th>Actions</th></tr></thead>
+<tbody>
+{% for u in users %}
+<tr>
+  <td>{{ u['full_name'] }}<br><small>@{{ u['username'] }}</small></td><td>{{ u['email'] }}</td>
+  <td>{% for s in scopes %}
+    <form method="post" action="{{ url_for('admin_permission', uid=u['id']) }}" class="inline">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="scope" value="{{ s }}">
+      <input type="hidden" name="action" value="{{ 'revoke' if s in u['scopes'] else 'grant' }}">
+      <button type="submit" class="chip {{ 'on' if s in u['scopes'] }}" title="{{ 'Retirer' if s in u['scopes'] else 'Accorder' }}">{{ SCOPE_LABELS[s] }}</button>
+    </form>{% endfor %}</td>
+  <td>{{ 'Actif' if u['is_active'] else 'Desactive' }}</td>
+  <td><form method="post" action="{{ url_for('admin_toggle', uid=u['id']) }}" class="inline">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="btn btn-light" type="submit">{{ 'Desactiver' if u['is_active'] else 'Reactiver' }}</button></form></td>
+</tr>
+{% endfor %}
+</tbody></table></div>
+<h3>Dernieres publications</h3>
+{% for p in posts %}{{ post_card(p) }}{% endfor %}
+{% endblock %}

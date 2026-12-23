@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Inscription{% endblock %}
+{% block content %}
+<div class="card form-card">
+  <h2>Inscription</h2>
+  <form method="post" id="register-form" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Nom complet<input name="full_name" required minlength="2" maxlength="80" value="{{ form.get('full_name','') }}"></label>
+    <label>Nom d'utilisateur<input name="username" required minlength="3" maxlength="30" pattern="[A-Za-z0-9_.\-]+" value="{{ form.get('username','') }}" autocomplete="username"></label>
+    <label>E-mail<input type="email" name="email" required maxlength="120" value="{{ form.get('email','') }}"></label>
+    <label>Mot de passe<input type="password" id="password" name="password" required minlength="8" autocomplete="new-password"></label>
+    <label>Confirmer le mot de passe<input type="password" id="password2" name="password2" required autocomplete="new-password"></label>
+    <fieldset><legend>Code d'autorisation (facultatif)</legend>
+      <label>Service<select name="scope">
+        <option value="">Aucun</option>
+        <option value="finance">Finance</option>
+        <option value="direction">Direction</option>
+        <option value="admin">Administrateur</option></select></label>
+      <label>Code<input type="password" name="code" autocomplete="off" maxlength="64"></label>
+    </fieldset>
+    <button class="btn btn-accent" type="submit">Creer mon compte</button>
+  </form>
+</div>
+{% endblock %}
