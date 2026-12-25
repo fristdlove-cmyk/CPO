@@ -1,5 +1,5 @@
 <section class="hero">
-
+<script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
     <!-- DIAPORAMA -->
     <div class="background-slider">
 
@@ -42,6 +42,7 @@
 
 </section>
 <script>
+    
     window.imagesAccueil = [
         {{ url_for('static', filename='images/Atelier-coupe-et-couture-e1759514836990.jpeg')|tojson }},
         {{ url_for('static', filename='images/Labo-chimie2.jpeg')|tojson }},
