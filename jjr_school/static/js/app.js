@@ -1,192 +1,320 @@
-javascript
 (function () {
-  var csrf = document.body.dataset.csrf;
 
-  function post(url, body) {
-    return fetch(url, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "X-CSRF-Token": csrf
-      },
-      body: JSON.stringify(body || {}),
-      credentials: "same-origin"
-    }).then(function (r) {
-      return r.json().then(function (d) {
-        d.ok_status = r.ok;
-        return d;
-      });
-    });
-  }
+    "use strict";
 
-  // ==============================
-  // MENU BURGER
-  // ==============================
+    var csrf = document.body.dataset.csrf;
 
-  var burger = document.getElementById("burger");
-  var menu = document.getElementById("menu");
+    // ==============================
+    // REQUÊTES POST
+    // ==============================
 
-  if (burger && menu) {
-    burger.addEventListener("click", function () {
-      var open = menu.classList.toggle("open");
-      burger.setAttribute("aria-expanded", open);
-    });
-  }
+    function post(url, body) {
 
-  // ==============================
-  // CONFIRMATION DES FORMULAIRES
-  // ==============================
+        return fetch(url, {
 
-  document.addEventListener("submit", function (e) {
-    var msg = e.target.dataset && e.target.dataset.confirm;
-    if (msg && !window.confirm(msg)) {
-      e.preventDefault();
-    }
-  });
+            method: "POST",
 
-  // ==============================
-  // LIKES ET SUPPRESSION COMMENTAIRES
-  // ==============================
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRF-Token": csrf || ""
+            },
 
-  document.addEventListener("click", function (e) {
+            body: JSON.stringify(body || {}),
 
-    var like = e.target.closest(".like-btn");
+            credentials: "same-origin"
 
-    if (like) {
-      post("/api/posts/" + like.dataset.id + "/like").then(function (d) {
-        if (!d.ok_status) return alert(d.error || "Erreur");
+        }).then(function (r) {
 
-        like.classList.toggle("liked", d.liked);
-        like.querySelector(".like-count").textContent = d.count;
-      });
-    }
+            return r.json().then(function (d) {
 
-    var del = e.target.closest(".del-comment");
+                d.ok_status = r.ok;
 
-    if (del && window.confirm("Supprimer ce commentaire ?")) {
-      post("/api/comments/" + del.dataset.id + "/delete").then(function (d) {
-        if (!d.ok_status) return alert(d.error || "Erreur");
+                return d;
 
-        del.closest(".comment").remove();
+            });
 
-        document.querySelectorAll(".comment-count").forEach(function (n) {
-          n.textContent = d.count;
         });
-      });
+
     }
 
-  });
+    // ==============================
+    // MENU BURGER
+    // ==============================
 
-  // ==============================
-  // AJOUT DE COMMENTAIRES
-  // ==============================
+    var burger = document.getElementById("burger");
+    var menu = document.getElementById("menu");
 
-  var form = document.getElementById("comment-form");
+    if (burger && menu) {
 
-  if (form) {
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
+        burger.addEventListener("click", function () {
 
-      var err = document.getElementById("comment-error");
-      var ta = form.querySelector("textarea");
+            var open = menu.classList.toggle("open");
 
-      err.textContent = "";
+            burger.setAttribute("aria-expanded", String(open));
 
-      post("/api/posts/" + form.dataset.id + "/comments", {
-        content: ta.value
-      }).then(function (d) {
+        });
 
-        if (!d.ok_status) {
-          err.textContent = d.error || "Erreur";
-          return;
+    }
+
+    // ==============================
+    // CONFIRMATION FORMULAIRES
+    // ==============================
+
+    document.addEventListener("submit", function (e) {
+
+        var msg = e.target.dataset && e.target.dataset.confirm;
+
+        if (msg && !window.confirm(msg)) {
+
+            e.preventDefault();
+
         }
 
-        var box = document.createElement("div");
-        box.className = "comment";
+    });
 
-        var s = document.createElement("strong");
-        s.textContent = d.author;
+    // ==============================
+    // LIKES ET SUPPRESSION
+    // ==============================
 
-        var t = document.createElement("span");
-        t.className = "muted";
-        t.textContent = " " + d.created_at;
+    document.addEventListener("click", function (e) {
 
-        var p = document.createElement("p");
-        p.className = "content";
-        p.textContent = d.content;
+        var like = e.target.closest(".like-btn");
 
-        var b = document.createElement("button");
-        b.className = "btn btn-danger del-comment";
-        b.type = "button";
-        b.dataset.id = d.id;
-        b.textContent = "Supprimer";
+        if (like) {
 
-        box.append(s, t, p, b);
+            post("/api/posts/" + like.dataset.id + "/like")
 
-        document.getElementById("comments").appendChild(box);
+                .then(function (d) {
 
-        ta.value = "";
+                    if (!d.ok_status) {
 
-        document.querySelectorAll(".comment-count").forEach(function (n) {
-          n.textContent = d.count;
+                        alert(d.error || "Erreur");
+
+                        return;
+
+                    }
+
+                    like.classList.toggle("liked", d.liked);
+
+                    var count = like.querySelector(".like-count");
+
+                    if (count) {
+                        count.textContent = d.count;
+                    }
+
+                })
+
+                .catch(function () {
+
+                    alert("Erreur de connexion.");
+
+                });
+
+        }
+
+        var del = e.target.closest(".del-comment");
+
+        if (del && window.confirm("Supprimer ce commentaire ?")) {
+
+            post("/api/comments/" + del.dataset.id + "/delete")
+
+                .then(function (d) {
+
+                    if (!d.ok_status) {
+
+                        alert(d.error || "Erreur");
+
+                        return;
+
+                    }
+
+                    var comment = del.closest(".comment");
+
+                    if (comment) {
+                        comment.remove();
+                    }
+
+                    document.querySelectorAll(".comment-count").forEach(function (n) {
+
+                        n.textContent = d.count;
+
+                    });
+
+                })
+
+                .catch(function () {
+
+                    alert("Erreur de connexion.");
+
+                });
+
+        }
+
+    });
+
+    // ==============================
+    // AJOUT DE COMMENTAIRES
+    // ==============================
+
+    var form = document.getElementById("comment-form");
+
+    if (form) {
+
+        form.addEventListener("submit", function (e) {
+
+            e.preventDefault();
+
+            var err = document.getElementById("comment-error");
+
+            var ta = form.querySelector("textarea");
+
+            var comments = document.getElementById("comments");
+
+            if (!ta || !comments || !err) return;
+
+            err.textContent = "";
+
+            post("/api/posts/" + form.dataset.id + "/comments", {
+
+                content: ta.value
+
+            })
+
+            .then(function (d) {
+
+                if (!d.ok_status) {
+
+                    err.textContent = d.error || "Erreur";
+
+                    return;
+
+                }
+
+                var box = document.createElement("div");
+
+                box.className = "comment";
+
+                var s = document.createElement("strong");
+
+                s.textContent = d.author;
+
+                var t = document.createElement("span");
+
+                t.className = "muted";
+
+                t.textContent = " " + d.created_at;
+
+                var p = document.createElement("p");
+
+                p.className = "content";
+
+                p.textContent = d.content;
+
+                var b = document.createElement("button");
+
+                b.className = "btn btn-danger del-comment";
+
+                b.type = "button";
+
+                b.dataset.id = d.id;
+
+                b.textContent = "Supprimer";
+
+                box.append(s, t, p, b);
+
+                comments.appendChild(box);
+
+                ta.value = "";
+
+                document.querySelectorAll(".comment-count").forEach(function (n) {
+
+                    n.textContent = d.count;
+
+                });
+
+            })
+
+            .catch(function () {
+
+                err.textContent = "Erreur de connexion.";
+
+            });
+
         });
 
-      });
-    });
-  }
+    }
 
-  // ==============================
-  // DIAPORAMA BACKGROUND
-  // ==============================
+    // ==============================
+    // DIAPORAMA
+    // ==============================
 
-  var slides = document.querySelectorAll(".background-slider .slide");
+    var slides = document.querySelectorAll(".background-slider .slide");
 
-  var images = [
-    "static/Atelier-coupe-et-couture-e1759514836990.jpeg",
-    "jjr_school/static/Labo-chimie2.jpeg",
-    "templates/images (4).jpeg"
-  ];
+    var images = window.imagesAccueil || [];
 
-  if (slides.length > 0) {
+    if (slides.length > 0 && images.length > 0) {
 
-    slides.forEach(function (slide, i) {
-      if (images[i]) {
-        slide.style.backgroundImage = "url('" + images[i] + "')";
-      }
-    });
+        slides.forEach(function (slide, i) {
 
-    var index = 0;
+            if (images[i]) {
 
-    setInterval(function () {
+                slide.style.backgroundImage =
+                    "url(" + JSON.stringify(images[i]) + ")";
 
-      slides[index].classList.remove("active");
+            }
 
-      index = (index + 1) % slides.length;
+        });
 
-      slides[index].classList.add("active");
+        var index = 0;
 
-    }, 4000);
-  }
+        slides.forEach(function (slide, i) {
 
-  // ==============================
-  // VÉRIFICATION INSCRIPTION
-  // ==============================
+            slide.classList.toggle("active", i === 0);
 
-  var reg = document.getElementById("register-form");
+        });
 
-  if (reg) {
-    reg.addEventListener("submit", function (e) {
+        if (images.length > 1) {
 
-      var p1 = document.getElementById("password").value;
-      var p2 = document.getElementById("password2").value;
+            setInterval(function () {
 
-      if (p1 !== p2) {
-        e.preventDefault();
-        alert("Les mots de passe ne correspondent pas.");
-      }
+                slides[index].classList.remove("active");
 
-    });
-  }
+                index = (index + 1) % Math.min(slides.length, images.length);
+
+                slides[index].classList.add("active");
+
+            }, 4000);
+
+        }
+
+    }
+
+    // ==============================
+    // VÉRIFICATION INSCRIPTION
+    // ==============================
+
+    var reg = document.getElementById("register-form");
+
+    if (reg) {
+
+        reg.addEventListener("submit", function (e) {
+
+            var p1 = document.getElementById("password");
+
+            var p2 = document.getElementById("password2");
+
+            if (!p1 || !p2) return;
+
+            if (p1.value !== p2.value) {
+
+                e.preventDefault();
+
+                alert("Les mots de passe ne correspondent pas.");
+
+            }
+
+        });
+
+    }
 
 })();
-```
