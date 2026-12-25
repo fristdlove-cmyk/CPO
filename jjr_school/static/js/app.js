@@ -143,7 +143,7 @@
 
   var images = [
     "static/Atelier-coupe-et-couture-e1759514836990.jpeg",
-    "templates/Labo-chimie2.jpeg,
+    "jjr_school/static/Labo-chimie2.jpeg",
     "templates/images (4).jpeg"
   ];
 
