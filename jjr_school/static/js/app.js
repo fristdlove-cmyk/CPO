@@ -1,4 +1,4 @@
-```javascript
+javascript
 (function () {
   var csrf = document.body.dataset.csrf;
 
