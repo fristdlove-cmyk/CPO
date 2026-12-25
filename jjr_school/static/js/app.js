@@ -142,7 +142,7 @@
   var slides = document.querySelectorAll(".background-slider .slide");
 
   var images = [
-    "templates/Atelier-coupe-et-couture-e1759514836990.jpeg",
+    "static/Atelier-coupe-et-couture-e1759514836990.jpeg",
     "templates/Labo-chimie2.jpeg,
     "templates/images (4).jpeg"
   ];
