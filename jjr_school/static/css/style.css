@@ -532,3 +532,123 @@ td {
     }
 
 }
+/* =================================
+   SECTION ACCUEIL
+================================= */
+
+.hero {
+    position: relative;
+    min-height: 430px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 40px;
+    overflow: hidden;
+
+    border-radius: 16px;
+
+    color: white;
+    background: #12355b;
+}
+
+/* =================================
+   DIAPORAMA
+================================= */
+
+.background-slider {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+    z-index: 0;
+}
+
+.background-slider .slide {
+    position: absolute;
+    inset: 0;
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    opacity: 0;
+
+    transition: opacity 1s ease-in-out;
+}
+
+.background-slider .slide.active {
+    opacity: 1;
+}
+
+/* FILTRE SOMBRE SUR LES IMAGES */
+
+.background-slider::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        rgba(18, 53, 91, 0.85),
+        rgba(18, 53, 91, 0.25)
+    );
+
+    pointer-events: none;
+}
+
+/* =================================
+   TEXTE DE LA SECTION
+================================= */
+
+.hero .contenu {
+    position: relative;
+    z-index: 2;
+
+    max-width: 650px;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+/* =================================
+   BOUTONS
+================================= */
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 600px) {
+
+    .hero {
+        min-height: 350px;
+        padding: 25px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+}
