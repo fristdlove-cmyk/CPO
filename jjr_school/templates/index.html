@@ -1,32 +1,27 @@
-
+<!-- CONNEXION AU CSS -->
 <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
 <section class="hero">
+
     <!-- DIAPORAMA -->
     <div class="background-slider">
-
         <div class="slide active"></div>
         <div class="slide"></div>
         <div class="slide"></div>
-
     </div>
 
     <!-- CONTENU -->
     <div class="contenu">
-
         <h1>Bienvenue dans notre école</h1>
 
         <p>L'excellence au service de l'éducation.</p>
 
         <div class="hero-actions">
-
             {% if user %}
-
                 <a class="btn btn-accent" href="{{ url_for('posts') }}">
                     Voir les publications
                 </a>
-
             {% else %}
-
                 <a class="btn btn-accent" href="{{ url_for('register') }}">
                     Créer un compte
                 </a>
@@ -34,11 +29,8 @@
                 <a class="btn btn-light" href="{{ url_for('login') }}">
                     Se connecter
                 </a>
-
             {% endif %}
-
         </div>
-
     </div>
 
 </section>
