@@ -142,7 +142,7 @@
   var slides = document.querySelectorAll(".background-slider .slide");
 
   var images = [
-    "/static/images/ecole1.jpg",
+    "templates/Atelier-coupe-et-couture-e1759514836990.jpeg",
     "/static/images/ecole2.jpg",
     "/static/images/ecole3.jpg"
   ];
