@@ -244,51 +244,55 @@
 
     }
 
-    // ==============================
-    // DIAPORAMA
-    // ==============================
+ /* =================================
+   DIAPORAMA DE LA PAGE D'ACCUEIL
+================================= */
 
-    var slides = document.querySelectorAll(".background-slider .slide");
+(function () {
+
+    var slides = document.querySelectorAll(
+        ".background-slider .slide"
+    );
 
     var images = window.imagesAccueil || [];
 
-    if (slides.length > 0 && images.length > 0) {
+    if (slides.length === 0 || images.length === 0) {
+        console.error("Diaporama : images ou éléments HTML introuvables.");
+        return;
+    }
 
-        slides.forEach(function (slide, i) {
+    var nombreImages = Math.min(slides.length, images.length);
 
-            if (images[i]) {
+    var index = 0;
 
-                slide.style.backgroundImage =
-                    "url(" + JSON.stringify(images[i]) + ")";
+    slides.forEach(function (slide, i) {
 
-            }
+        if (i < nombreImages) {
 
-        });
-
-        var index = 0;
-
-        slides.forEach(function (slide, i) {
-
-            slide.classList.toggle("active", i === 0);
-
-        });
-
-        if (images.length > 1) {
-
-            setInterval(function () {
-
-                slides[index].classList.remove("active");
-
-                index = (index + 1) % Math.min(slides.length, images.length);
-
-                slides[index].classList.add("active");
-
-            }, 4000);
+            slide.style.backgroundImage =
+                'url("' + images[i] + '")';
 
         }
 
+        slide.classList.toggle("active", i === 0);
+
+    });
+
+    if (nombreImages > 1) {
+
+        setInterval(function () {
+
+            slides[index].classList.remove("active");
+
+            index = (index + 1) % nombreImages;
+
+            slides[index].classList.add("active");
+
+        }, 4000);
+
     }
 
+})();
     // ==============================
     // VÉRIFICATION INSCRIPTION
     // ==============================
