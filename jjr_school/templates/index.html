@@ -1,5 +1,5 @@
 <section class="hero">
-
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <!-- DIAPORAMA -->
     <div class="background-slider">
 
@@ -41,39 +41,3 @@
     </div>
 
 </section>
-
-<!-- SERVICES -->
-<section class="grid-2">
-
-    <div class="card">
-        <span class="badge finance">Finance</span>
-
-        <h3>Informations financières</h3>
-
-        <p>
-            Frais de scolarité, échéances et avis du service financier.
-        </p>
-    </div>
-
-    <div class="card">
-        <span class="badge direction">Direction</span>
-
-        <h3>Communications de la direction</h3>
-
-        <p>
-            Annonces officielles, calendrier scolaire et décisions.
-        </p>
-    </div>
-
-</section>
-
-<!-- STATISTIQUES -->
-<section class="stats">
-
-    <div>
-        <strong>{{ stats.users }}</strong>
-        <span>Comptes</span>
-    </div>
-
-</section>
-
