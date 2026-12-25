@@ -1,7 +1,3 @@
-/* ==============================
-   BASE ET VARIABLES
-============================== */
-
 * {
     box-sizing: border-box;
 }
@@ -28,7 +24,7 @@ body {
 
 .container {
     width: min(1080px, 92%);
-    margin: 0 auto;
+    margin: auto;
 }
 
 main {
@@ -40,13 +36,11 @@ a {
     color: var(--blue);
 }
 
-/* ==============================
-   BARRE DE NAVIGATION
-============================== */
+/* NAVIGATION */
 
 .topbar {
     background: var(--navy);
-    color: #fff;
+    color: white;
     position: sticky;
     top: 0;
     z-index: 100;
@@ -62,7 +56,7 @@ a {
 }
 
 .brand {
-    color: #fff;
+    color: white;
     text-decoration: none;
     font-weight: 700;
     display: flex;
@@ -88,18 +82,17 @@ nav {
 nav a {
     color: #dbe7f5;
     text-decoration: none;
-    transition: color .2s;
 }
 
 nav a:hover {
-    color: #fff;
+    color: white;
 }
 
 .burger {
     display: none;
     background: none;
     border: 0;
-    color: #fff;
+    color: white;
     font-size: 1.6rem;
     cursor: pointer;
 }
@@ -108,9 +101,7 @@ nav a:hover {
     display: inline;
 }
 
-/* ==============================
-   BOUTONS
-============================== */
+/* BOUTONS */
 
 .btn {
     display: inline-block;
@@ -126,7 +117,6 @@ nav a:hover {
 
 .btn:hover {
     transform: translateY(-2px);
-    filter: brightness(.96);
 }
 
 .btn-accent {
@@ -144,16 +134,10 @@ nav a:hover {
     color: var(--red);
 }
 
-nav .btn-accent {
-    color: #1c1c1c;
-}
-
-/* ==============================
-   CARTES
-============================== */
+/* CARTES */
 
 .card {
-    background: #fff;
+    background: white;
     border-radius: 12px;
     padding: 20px;
     margin: 14px 0;
@@ -165,9 +149,7 @@ nav .btn-accent {
     margin: 30px auto;
 }
 
-/* ==============================
-   FORMULAIRES
-============================== */
+/* FORMULAIRES */
 
 label {
     display: block;
@@ -198,15 +180,7 @@ textarea {
     resize: vertical;
 }
 
-fieldset {
-    border: 1px dashed #c9d4e2;
-    border-radius: 10px;
-    margin: 14px 0;
-}
-
-/* ==============================
-   MESSAGES
-============================== */
+/* MESSAGES */
 
 .flash {
     padding: 12px 16px;
@@ -226,27 +200,69 @@ fieldset {
 
 .error-text {
     color: var(--red);
-    min-height: 1.2em;
-    margin: 0;
 }
 
-/* ==============================
-   HERO
-============================== */
+/* HERO */
 
 .hero {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 28px;
+    position: relative;
+    min-height: 430px;
+    display: flex;
     align-items: center;
-    background: linear-gradient(135deg, var(--navy), var(--blue));
-    color: #fff;
+    overflow: hidden;
     border-radius: 16px;
-    padding: 36px;
+    padding: 40px;
+    color: white;
+    background: var(--navy);
+}
+
+.background-slider {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.background-slider .slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+}
+
+.background-slider .slide.active {
+    opacity: 1;
+}
+
+.background-slider::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(18,53,91,.85),
+        rgba(18,53,91,.35)
+    );
+    pointer-events: none;
+}
+
+.contenu {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
 }
 
 .hero h1 {
-    margin-top: 0;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    margin: 0 0 12px;
+}
+
+.hero p {
+    font-size: 1.15rem;
+    margin-bottom: 24px;
 }
 
 .hero-actions {
@@ -255,66 +271,7 @@ fieldset {
     flex-wrap: wrap;
 }
 
-.placeholder {
-    background: rgba(255,255,255,.15);
-    border: 2px dashed rgba(255,255,255,.6);
-    border-radius: 12px;
-    min-height: 200px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-}
-
-/* ==============================
-   DIAPORAMA BACKGROUND
-============================== */
-
-.background-slider {
-    position: relative;
-    width: 100%;
-    min-height: 350px;
-    overflow: hidden;
-    border-radius: 16px;
-    background: var(--navy);
-}
-
-.background-slider .slide {
-    position: absolute;
-    inset: 0;
-
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-
-    opacity: 0;
-    visibility: hidden;
-
-    transition: opacity 1s ease, visibility 1s ease;
-}
-
-.background-slider .slide.active {
-    opacity: 1;
-    visibility: visible;
-}
-
-/* Voile sombre pour améliorer la lisibilité */
-
-.background-slider::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        90deg,
-        rgba(18,53,91,.65),
-        rgba(18,53,91,.15)
-    );
-    pointer-events: none;
-}
-
-/* ==============================
-   GRILLES
-============================== */
+/* GRILLES */
 
 .grid-2 {
     display: grid;
@@ -328,9 +285,7 @@ fieldset {
     gap: 16px;
 }
 
-/* ==============================
-   STATISTIQUES
-============================== */
+/* STATISTIQUES */
 
 .stats {
     display: flex;
@@ -342,7 +297,7 @@ fieldset {
 .stats div {
     flex: 1;
     min-width: 120px;
-    background: #fff;
+    background: white;
     border-radius: 12px;
     padding: 16px;
     text-align: center;
@@ -360,15 +315,13 @@ fieldset {
     font-size: .85rem;
 }
 
-/* ==============================
-   BADGES
-============================== */
+/* BADGES */
 
 .badge {
     display: inline-block;
     padding: 3px 10px;
     border-radius: 99px;
-    color: #fff;
+    color: white;
     font-size: .78rem;
     font-weight: 700;
 }
@@ -385,9 +338,7 @@ fieldset {
     background: var(--navy);
 }
 
-/* ==============================
-   PUBLICATIONS
-============================== */
+/* PUBLICATIONS */
 
 .meta {
     display: flex;
@@ -409,12 +360,10 @@ fieldset {
 
 .content {
     white-space: pre-wrap;
-    word-wrap: break-word;
+    overflow-wrap: anywhere;
 }
 
-/* ==============================
-   ACTIONS ET LIKES
-============================== */
+/* LIKES */
 
 .actions {
     display: flex;
@@ -424,16 +373,13 @@ fieldset {
     margin-top: 10px;
 }
 
-.like-btn {
-    transition: .2s;
-}
-
 .like-btn.liked {
     background: #fde4ea;
     color: #c2185b;
 }
 
-.like-count {
+.like-count,
+.comment-count {
     font-weight: 700;
 }
 
@@ -442,9 +388,7 @@ fieldset {
     text-decoration: none;
 }
 
-/* ==============================
-   COMMENTAIRES
-============================== */
+/* COMMENTAIRES */
 
 .comment {
     border-top: 1px solid #e3e9f1;
@@ -455,17 +399,7 @@ fieldset {
     margin: 8px 0;
 }
 
-.comment-count {
-    font-weight: 700;
-}
-
-.del-comment {
-    margin-top: 5px;
-}
-
-/* ==============================
-   ONGLETS
-============================== */
+/* ONGLETS */
 
 .tabs {
     display: flex;
@@ -484,16 +418,14 @@ fieldset {
 
 .tabs a.active {
     background: var(--navy);
-    color: #fff;
+    color: white;
 }
 
-/* ==============================
-   SERVICES
-============================== */
+/* SERVICES */
 
 .service-head {
     border-radius: 14px;
-    color: #fff;
+    color: white;
     padding: 24px;
 }
 
@@ -505,18 +437,11 @@ fieldset {
     background: var(--dir);
 }
 
-.service-head h2,
-.service-head p {
-    margin: 0 0 6px;
-}
-
-/* ==============================
-   TABLEAUX
-============================== */
+/* TABLEAUX */
 
 .table-wrap {
     overflow-x: auto;
-    background: #fff;
+    background: white;
     border-radius: 12px;
 }
 
@@ -531,16 +456,13 @@ td {
     padding: 10px 12px;
     text-align: left;
     border-bottom: 1px solid #e3e9f1;
-    vertical-align: middle;
 }
 
-/* ==============================
-   CHIPS
-============================== */
+/* CHIPS */
 
 .chip {
     border: 1px solid #c9d4e2;
-    background: #fff;
+    background: white;
     border-radius: 99px;
     padding: 3px 10px;
     margin: 2px;
@@ -551,16 +473,13 @@ td {
 
 .chip.on {
     background: var(--navy);
-    color: #fff;
-    border-color: var(--navy);
+    color: white;
 }
 
-/* ==============================
-   FOOTER
-============================== */
+/* FOOTER */
 
 .footer {
-    background: #fff;
+    background: white;
     border-top: 1px solid #e3e9f1;
     padding: 18px 0;
     color: var(--muted);
@@ -568,9 +487,7 @@ td {
     font-size: .9rem;
 }
 
-/* ==============================
-   RESPONSIVE MOBILE
-============================== */
+/* RESPONSIVE */
 
 @media(max-width:760px) {
 
@@ -590,35 +507,28 @@ td {
         display: flex;
     }
 
-    .hero,
+    .hero {
+        min-height: 350px;
+        padding: 24px;
+    }
+
     .grid-2,
     .grid-3 {
         grid-template-columns: 1fr;
     }
 
-    .hero {
-        padding: 22px;
-    }
-
-    .background-slider {
-        min-height: 260px;
-    }
-
     .stats div {
         min-width: 100px;
     }
+
 }
 
-/* ==============================
-   ACCESSIBILITÉ
-============================== */
-
 @media(prefers-reduced-motion:reduce) {
+
     *,
     *::before,
     *::after {
-        scroll-behavior: auto !important;
         transition-duration: .01ms !important;
-        animation-duration: .01ms !important;
     }
+
 }
