@@ -143,8 +143,8 @@
 
   var images = [
     "templates/Atelier-coupe-et-couture-e1759514836990.jpeg",
-    "/templates/Labo-chimie2.jpeg,
-    "/static/images/ecole3.jpg"
+    "templates/Labo-chimie2.jpeg,
+    "templates/images (4).jpeg"
   ];
 
   if (slides.length > 0) {
