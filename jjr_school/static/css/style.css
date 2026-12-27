@@ -223,10 +223,11 @@ textarea {
     overflow: hidden;
 }
 
-.background-slider .slide {
+.background-slider.slide {
     position: absolute;
     inset: 0;
-    background-size: cover;
+    background-image:url(jjr_school/static/image/Atelier-coupe-et-couture-e1759514836990.jpeg);
+    background-: cover;
     background-position: center;
     background-repeat: no-repeat;
     opacity: 0;
