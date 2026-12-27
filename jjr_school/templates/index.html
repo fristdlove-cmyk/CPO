@@ -1,51 +1,213 @@
-<!-- CONNEXION AU CSS -->
-<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collège Jean-Jacques Rousseau — Maternelle, Primaire et Humanités à Kinshasa</title>
+<meta name="description" content="Collège Jean-Jacques Rousseau, Kinshasa : maternelle, primaire et humanités. Pédagogie exigeante, encadrement bienveillant, Options Latin-Philo, Scientifique et Pédagogie.">
+<meta property="og:title" content="Collège Jean-Jacques Rousseau">
+<meta property="og:description" content="Former des esprits libres et des citoyens responsables depuis 1998.">
+<meta property="og:image" content="assets/hero.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/hero.webp">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
 
-<section class="hero">
+<div class="topbar">
+  <div class="wrap topbar__in">
+    <span>Avenue de la Libération 214, Gombe — Kinshasa</span>
+    <span class="topbar__right"><a href="tel:+243810000000">+243 81 000 00 00</a> · <span>Lun–Ven 7h30–16h</span></span>
+  </div>
+</div>
 
-    <!-- DIAPORAMA -->
-    <div class="background-slider">
-        <div class="slide active"></div>
-        <div class="slide"></div>
-        <div class="slide"></div>
+<header class="header" id="header">
+  <div class="wrap header__in">
+    <a href="#accueil" class="brand" aria-label="Collège Jean-Jacques Rousseau, accueil">
+      <img class="brand__logo" src="assets/logo.webp" alt="" width="500" height="500">
+      <span class="brand__text">
+        <span class="brand__sub">Collège</span>
+        <span class="brand__name">Jean-Jacques Rousseau</span>
+      </span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a href="#ecole">L'école</a>
+      <a href="#cycles">Cycles</a>
+      <a href="#options">Options</a>
+      <a href="#calendrier">Calendrier</a>
+      <a href="#horaire">Horaires</a>
+      <a href="#communiques">Communiqués</a>
+      <a href="#vie">Vie scolaire</a>
+      <a href="#contact" class="btn btn--primary nav__cta">Contact</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" id="accueil">
+  <img class="hero__img" src="assets/hero.webp" alt="Élèves en uniforme marchant dans la cour du Collège Jean-Jacques Rousseau" width="1800" height="1013">
+  <div class="hero__shade"></div>
+  <div class="wrap hero__content">
+    <p class="eyebrow eyebrow--light">Maternelle · Primaire · Humanités</p>
+    <h1 class="hero__title">Apprendre ici,<br><em>grandir partout.</em></h1>
+    <p class="hero__lead">De la maternelle aux humanités, nous formons des esprits curieux, rigoureux et responsables au cœur de Kinshasa.</p>
+    <div class="hero__actions">
+      <a href="#options" class="btn btn--primary btn--lg">Découvrir nos options</a>
+      <a href="#contact" class="btn btn--ghost btn--lg">Nous contacter</a>
     </div>
-
-    <!-- CONTENU -->
-    <div class="contenu">
-        <h1>Bienvenue dans notre école</h1>
-
-        <p>L'excellence au service de l'éducation.</p>
-
-        <div class="hero-actions">
-            {% if user %}
-                <a class="btn btn-accent" href="{{ url_for('posts') }}">
-                    Voir les publications
-                </a>
-            {% else %}
-                <a class="btn btn-accent" href="{{ url_for('register') }}">
-                    Créer un compte
-                </a>
-
-                <a class="btn btn-light" href="{{ url_for('login') }}">
-                    Se connecter
-                </a>
-            {% endif %}
-        </div>
-    </div>
-
+  </div>
 </section>
 
-<!-- APPEL DES IMAGES -->
-<script>
-    window.imagesAccueil = [
-        {{ url_for('static', filename='image/Atelier-coupe-et-couture-e1759514836990.jpeg')|tojson }},
-        {{ url_for('static', filename='image/Labo-chimie2.jpeg')|tojson }},
-        {{ url_for('static', filename='image/images (4).jpeg')|tojson }}
-    ];
-</script>
-<!-- CONNEXION AU JAVASCRIPT -->
-<script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+<!-- CHIFFRES -->
+<section class="stats" aria-label="L'école en chiffres">
+  <div class="wrap stats__grid">
+    <div class="stat"><span class="stat__n" data-count="480">480</span><span class="stat__l">élèves inscrits</span></div>
+    <div class="stat"><span class="stat__n" data-count="98" data-suffix="%">98%</span><span class="stat__l">de réussite à l'Examen d'État 2026</span></div>
+    <div class="stat"><span class="stat__n" data-count="86">86</span><span class="stat__l">enseignants qualifiés</span></div>
+    <div class="stat"><span class="stat__n" data-count="28">28</span><span class="stat__l">années d'excellence</span></div>
+  </div>
+</section>
 
+<!-- L'ECOLE -->
+<section class="section" id="ecole">
+  <div class="wrap split">
+    <div class="split__text">
+      <p class="eyebrow">Notre école</p>
+      <h2 class="h2">Une école exigeante, un cadre bienveillant.</h2>
+      <p>Fondé en 1998, le Collège Jean-Jacques Rousseau accompagne chaque enfant dans un environnement sûr et stimulant. Nos classes à effectif réduit permettent un suivi personnalisé, et notre programme suit fidèlement le curriculum national congolais, enrichi par l'anglais, l'informatique et les arts.</p>
+      <ul class="values">
+        <li><strong>Excellence</strong><span>Des résultats parmi les meilleurs de la province éducationnelle.</span></li>
+        <li><strong>Discipline</strong><span>Le respect, la ponctualité et le sens de l'effort au quotidien.</span></li>
+        <li><strong>Ouverture</strong><span>Bilinguisme français–anglais, clubs, sorties et échanges.</span></li>
+      </ul>
+    </div>
+    <figure class="split__media">
+      <img src="assets/classe.webp" alt="Enseignante au tableau devant une classe attentive" loading="lazy" width="1800" height="1350">
+      <blockquote class="quote-card">
+        « Notre mission : que chaque élève quitte le Collège avec un savoir solide et une conscience claire. »
+        <cite>Le Préfet des études</cite>
+      </blockquote>
+    </figure>
+  </div>
+</section>
+
+<!-- CYCLES -->
+<section class="section section--tinted" id="cycles">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">Parcours</p>
+      <h2 class="h2">Trois cycles, une même exigence.</h2>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Cycles d'enseignement">
+      <button role="tab" aria-selected="true" aria-controls="p-mat" id="t-mat" class="tab">Maternelle</button>
+      <button role="tab" aria-selected="false" aria-controls="p-pri" id="t-pri" class="tab" tabindex="-1">Primaire</button>
+      <button role="tab" aria-selected="false" aria-controls="p-sec" id="t-sec" class="tab" tabindex="-1">Secondaire &amp; Humanités</button>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-mat" aria-labelledby="t-mat">
+      <img src="assets/biblio.webp" alt="Jeunes enfants lisant ensemble à la bibliothèque" loading="lazy">
+      <div class="panel__body">
+        <p class="panel__age">3 à 5 ans · 3 niveaux</p>
+        <h3 class="h3">Éveiller la curiosité</h3>
+        <p>Langage, motricité, éveil musical et premiers pas vers la lecture dans des salles lumineuses et sécurisées.</p>
+        <ul class="checks">
+          <li>20 enfants maximum par classe</li>
+          <li>Une éducatrice et une assistante par classe</li>
+          <li>Temps de repos encadré</li>
+        </ul>
+      </div>
+    </div>
+    <div class="panel" role="tabpanel" id="p-pri" aria-labelledby="t-pri" hidden>
+      <img src="assets/classe.webp" alt="Élèves en classe de primaire" loading="lazy">
+      <div class="panel__body">
+        <p class="panel__age">6 à 11 ans · 1re à 6e année</p>
+        <h3 class="h3">Construire les fondations</h3>
+        <p>Maîtrise du français, des mathématiques et des sciences, avec initiation à l'anglais et à l'informatique dès la 3e année.</p>
+        <ul class="checks">
+          <li>Préparation à l'ENAFEP</li>
+          <li>Salle informatique et bibliothèque</li>
+          <li>Soutien scolaire gratuit le mercredi</li>
+        </ul>
+      </div>
+    </div>
+    <div class="panel" role="tabpanel" id="p-sec" aria-labelledby="t-sec" hidden>
+      <img src="assets/labo.webp" alt="Élèves en blouse réalisant une expérience de chimie" loading="lazy">
+      <div class="panel__body">
+        <p class="panel__age">12 à 18 ans · Éducation de base &amp; Humanités</p>
+        <h3 class="h3">Préparer l'avenir</h3>
+        <p>Trois options aux humanités : Latin-Philosophie, Scientifique et Pédagogie générale, avec laboratoires équipés et orientation universitaire.</p>
+        <ul class="checks">
+          <li>Préparation intensive à l'Examen d'État</li>
+          <li>Laboratoires de physique, chimie et biologie</li>
+          <li>Conseiller d'orientation dédié</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OPTIONS -->
+<section class="section" id="options">
+  <div class="wrap">
+    <div class="section__head section__head--row">
+      <div>
+        <p class="eyebrow">Humanités · 1re à 4e</p>
+        <h2 class="h2">Nos trois options.</h2>
+      </div>
+      <p class="section__note">Après la 8e année de l'Éducation de base, chaque élève choisit son option avec l'aide du conseiller d'orientation. Les trois options préparent à l'Examen d'État.</p>
+    </div>
+    <div class="opts">
+      <article class="opt">
+        <img src="assets/biblio.webp" alt="Élèves lisant à la bibliothèque" loading="lazy" width="1800" height="1350">
+        <div class="opt__body">
+          <span class="opt__tag">Littéraire</span>
+          <h3 class="opt__title">Latin-Philosophie</h3>
+          <p>Pour les élèves qui aiment lire, écrire, débattre et comprendre le monde des idées.</p>
+          <h4 class="opt__h">Cours principaux</h4>
+          <ul class="opt__list"><li>Latin</li><li>Philosophie</li><li>Français</li><li>Histoire</li><li>Anglais</li></ul>
+          <h4 class="opt__h">Débouchés</h4>
+          <p class="opt__out">Droit, lettres, sciences politiques, communication, relations internationales.</p>
+        </div>
+      </article>
+      <article class="opt opt--accent">
+        <img src="assets/labo.webp" alt="Élèves réalisant une expérience au laboratoire" loading="lazy" width="1800" height="1350">
+        <div class="opt__body">
+          <span class="opt__tag">Sciences</span>
+          <h3 class="opt__title">Scientifique</h3>
+          <p>Pour les esprits logiques et curieux, avec des travaux pratiques chaque semaine au laboratoire.</p>
+          <h4 class="opt__h">Cours principaux</h4>
+          <ul class="opt__list"><li>Mathématiques</li><li>Physique</li><li>Chimie</li><li>Biologie</li><li>Informatique</li></ul>
+          <h4 class="opt__h">Débouchés</h4>
+          <p class="opt__out">Médecine, pharmacie, polytechnique, sciences, informatique, agronomie.</p>
+        </div>
+      </article>
+      <article class="opt">
+        <img src="assets/classe.webp" alt="Enseignante donnant cours devant une classe" loading="lazy" width="1800" height="1350">
+        <div class="opt__body">
+          <span class="opt__tag">Enseignement</span>
+          <h3 class="opt__title">Pédagogie générale</h3>
+          <p>Pour celles et ceux qui veulent transmettre, avec des stages pratiques dans nos classes du primaire.</p>
+          <h4 class="opt__h">Cours principaux</h4>
+          <ul class="opt__list"><li>Pédagogie</li><li>Psychologie</li><li>Didactique</li><li>Français</li><li>Stages pratiques</li></ul>
+          <h4 class="opt__h">Débouchés</h4>
+          <p class="opt__out">Enseignant du primaire, sciences de l'éducation, psychologie, encadrement social.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CALENDRIER SCOLAIRE -->
 <section class="section" id="calendrier">
   <div class="wrap">
     <div class="section__head section__head--row">
@@ -106,3 +268,660 @@
     </div>
   </div>
 </section>
+
+<!-- HORAIRE DES COURS -->
+<section class="section section--tinted" id="horaire">
+  <div class="wrap">
+    <div class="section__head section__head--row">
+      <div>
+        <p class="eyebrow">Emploi du temps</p>
+        <h2 class="h2">Horaire des cours.</h2>
+      </div>
+      <div class="tt__tools">
+        <label for="ttClass" class="tt__label">Classe</label>
+        <select id="ttClass" class="tt__select">
+          <option value="p6">6e année primaire</option>
+          <option value="eb8">8e Éducation de base</option>
+          <option value="h3s">3e Humanités Scientifique</option>
+          <option value="h3l">3e Humanités Latin-Philo</option>
+          <option value="h3p">3e Humanités Pédagogie</option>
+        </select>
+        <button class="btn btn--outline" type="button" id="ttPrint">Imprimer</button>
+      </div>
+    </div>
+
+    <div class="tt" id="tt">
+      <div class="tt__scroll">
+        <table class="tt__table">
+          <caption class="sr-only" id="ttCaption">Horaire de la 6e année primaire</caption>
+          <thead><tr><th scope="col">Heure</th><th scope="col">Lundi</th><th scope="col">Mardi</th><th scope="col">Mercredi</th><th scope="col">Jeudi</th><th scope="col">Vendredi</th><th scope="col">Samedi</th></tr></thead>
+          <tbody id="ttBody"></tbody>
+        </table>
+      </div>
+      <p class="tt__foot">Les cours commencent à 7h30 par le rassemblement au drapeau. Le samedi est réservé aux activités parascolaires et au soutien scolaire.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNIQUES -->
+<section class="section" id="communiques">
+  <div class="wrap">
+    <div class="section__head section__head--row">
+      <div>
+        <p class="eyebrow">Publications officielles</p>
+        <h2 class="h2">Communiqués de l'école.</h2>
+      </div>
+      <div class="filters" role="group" aria-label="Filtrer les communiqués">
+        <button class="chip is-on" type="button" data-filter="all" aria-pressed="true">Tous <span class="chip__n" data-count-for="all"></span></button>
+        <button class="chip" type="button" data-filter="direction" aria-pressed="false"><i class="chip__dot chip__dot--direction"></i>Direction <span class="chip__n" data-count-for="direction"></span></button>
+        <button class="chip" type="button" data-filter="finance" aria-pressed="false"><i class="chip__dot chip__dot--finance"></i>Finance <span class="chip__n" data-count-for="finance"></span></button>
+      </div>
+    </div>
+
+    <div class="comms" id="comms">
+      <article class="comm comm--urgent" data-cat="direction">
+        <div class="comm__meta"><span class="tag tag--urgent">Important</span><span class="tag tag--direction">Direction</span><time datetime="2026-11-14">14 novembre 2026</time><span class="comm__ref">Réf. 024/CJJR/PE/2026</span></div>
+        <h3 class="comm__title">Horaire des examens du 1er trimestre</h3>
+        <p>Les examens du 1er trimestre se dérouleront du lundi 7 au vendredi 18 décembre 2026. Les élèves en ordre de frais scolaires recevront leur carte d'examen à partir du 1er décembre.</p>
+        <details class="comm__more">
+          <summary>Lire le communiqué complet</summary>
+          <p>Les épreuves commencent à 7h30 précises. Tout retard de plus de 15 minutes entraîne l'exclusion de l'épreuve. Les téléphones sont strictement interdits dans les salles. L'horaire détaillé par classe est affiché aux valves de l'école.</p>
+          <p class="comm__sign">Le Préfet des études</p>
+        </details>
+      </article>
+
+      <article class="comm" data-cat="finance">
+        <div class="comm__meta"><span class="tag tag--finance">Finance</span><time datetime="2026-11-12">12 novembre 2026</time><span class="comm__ref">Réf. 025/CJJR/FIN/2026</span></div>
+        <h3 class="comm__title">Frais de participation à l'Examen d'État 2027</h3>
+        <p>Les élèves finalistes sont priés de régler les frais de participation à l'Examen d'État avant le 15 janvier 2027, à la caisse de l'école ou par Mobile Money.</p>
+        <details class="comm__more">
+          <summary>Lire le communiqué complet</summary>
+          <p>Aucun élève ne pourra être inscrit sur les listes officielles sans le reçu de paiement. Le montant et les modalités sont affichés aux valves et disponibles au service financier.</p>
+          <p class="comm__sign">Le Service financier</p>
+        </details>
+      </article>
+
+      <article class="comm" data-cat="direction">
+        <div class="comm__meta"><span class="tag tag--direction">Direction</span><time datetime="2026-11-10">10 novembre 2026</time><span class="comm__ref">Réf. 023/CJJR/DIR/2026</span></div>
+        <h3 class="comm__title">Réunion des parents du jeudi 27 novembre</h3>
+        <p>Les parents des élèves du secondaire sont invités à une réunion avec les titulaires de classe le jeudi 27 novembre 2026 à 14h00, dans la grande salle.</p>
+        <details class="comm__more">
+          <summary>Lire le communiqué complet</summary>
+          <p>Ordre du jour : résultats de la 2e période, discipline, préparation des examens et questions diverses. La présence d'au moins un parent ou tuteur par élève est vivement souhaitée.</p>
+          <p class="comm__sign">La Direction</p>
+        </details>
+      </article>
+
+      <article class="comm" data-cat="direction">
+        <div class="comm__meta"><span class="tag tag--direction">Direction</span><time datetime="2026-11-03">3 novembre 2026</time><span class="comm__ref">Réf. 021/CJJR/DIR/2026</span></div>
+        <h3 class="comm__title">Port obligatoire de l'uniforme complet</h3>
+        <p>À partir du lundi 9 novembre, aucun élève ne sera admis en classe sans l'uniforme réglementaire : chemise blanche, pantalon ou jupe bleu marine et badge du Collège.</p>
+        <details class="comm__more">
+          <summary>Lire le communiqué complet</summary>
+          <p>Les badges sont disponibles au secrétariat. Les parents sont priés de veiller à la tenue correcte de leurs enfants chaque jour, y compris le samedi.</p>
+          <p class="comm__sign">La Direction</p>
+        </details>
+      </article>
+
+      <article class="comm" data-cat="finance">
+        <div class="comm__meta"><span class="tag tag--finance">Finance</span><time datetime="2026-10-20">20 octobre 2026</time><span class="comm__ref">Réf. 018/CJJR/FIN/2026</span></div>
+        <h3 class="comm__title">Échéance de la 2e tranche des frais scolaires</h3>
+        <p>La 2e tranche des frais scolaires est à régler au plus tard le 30 novembre 2026, à la caisse de l'école ou par Mobile Money.</p>
+        <details class="comm__more">
+          <summary>Lire le communiqué complet</summary>
+          <p>Le reçu de paiement doit être conservé et présenté sur demande. Pour toute difficulté, les parents peuvent prendre rendez-vous avec l'économat.</p>
+          <p class="comm__sign">Le Service financier</p>
+        </details>
+      </article>
+    </div>
+    <p class="comms__empty" id="commsEmpty" hidden>Aucun communiqué dans cette catégorie.</p>
+  </div>
+</section>
+
+<!-- VIE SCOLAIRE -->
+<section class="section" id="vie">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">Vie scolaire</p>
+      <h2 class="h2">Au-delà de la salle de classe.</h2>
+    </div>
+    <div class="mosaic">
+      <figure class="mosaic__item mosaic__item--big">
+        <img src="assets/sport.webp" alt="Élèves jouant au football sur le terrain de l'école" loading="lazy">
+        <figcaption><strong>Sport</strong> Football, basket, athlétisme et tournois inter-écoles.</figcaption>
+      </figure>
+      <figure class="mosaic__item">
+        <img src="assets/labo.webp" alt="Élèves au laboratoire de chimie" loading="lazy">
+        <figcaption><strong>Sciences</strong> Club robotique et olympiades.</figcaption>
+      </figure>
+      <figure class="mosaic__item">
+        <img src="assets/biblio.webp" alt="Enfants lisant à la bibliothèque" loading="lazy">
+        <figcaption><strong>Lecture</strong> 6 000 ouvrages en libre accès.</figcaption>
+      </figure>
+    </div>
+    <div class="services">
+      <div class="service"><h3>Espace parents</h3><p>Bulletins, absences et communications de l'école suivis en ligne.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTUALITES -->
+<section class="section section--tinted" id="actualites">
+  <div class="wrap">
+    <div class="section__head section__head--row">
+      <div>
+        <p class="eyebrow">Actualités &amp; agenda</p>
+        <h2 class="h2">La vie de l'école.</h2>
+      </div>
+    </div>
+    <div class="news">
+      <article class="news__feature">
+        <img src="assets/remise.webp" alt="Finalistes en toge brandissant leur diplôme" loading="lazy">
+        <div class="news__body">
+          <time datetime="2026-10-24">24 octobre 2026</time>
+          <h3 class="h3">Remise des diplômes : la promotion « Lumière » à l'honneur</h3>
+          <p>62 finalistes ont reçu leur diplôme d'État devant leurs familles, avec 17 mentions « Distinction ».</p>
+        </div>
+      </article>
+      <div class="news__list">
+        <article class="news__item">
+          <time datetime="2026-11-05">5 novembre 2026</time>
+          <h3>Nos élèves 2e au concours provincial de mathématiques</h3>
+        </article>
+        <article class="news__item">
+          <time datetime="2026-10-12">12 octobre 2026</time>
+          <h3>Inauguration de la nouvelle salle informatique de 40 postes</h3>
+        </article>
+        <article class="news__item">
+          <time datetime="2026-09-28">28 septembre 2026</time>
+          <h3>Journée portes ouvertes : plus de 600 visiteurs</h3>
+        </article>
+      </div>
+      <aside class="agenda" aria-label="Agenda">
+        <h3 class="agenda__title">Agenda</h3>
+        <ul>
+          <li><span class="agenda__d"><b>27</b>nov</span><span>Réunion parents–professeurs<small>Secondaire · 14h00</small></span></li>
+          <li><span class="agenda__d"><b>07</b>déc</span><span>Début des examens du 1er trimestre<small>Primaire &amp; Secondaire</small></span></li>
+          <li><span class="agenda__d"><b>18</b>déc</span><span>Fête de Noël de l'école<small>Toute l'école · 10h00</small></span></li>
+          <li><span class="agenda__d"><b>04</b>jan</span><span>Reprise du 2e trimestre<small>7h30</small></span></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="wrap contact">
+    <div>
+      <p class="eyebrow">Contact</p>
+      <h2 class="h2">Venez nous rendre visite.</h2>
+      <p>Le secrétariat vous accueille du lundi au vendredi de 7h30 à 16h00 et le samedi de 8h00 à 12h00.</p>
+    </div>
+    <dl class="contact__list">
+      <div><dt>Adresse</dt><dd>Avenue de la Libération 214, Gombe, Kinshasa</dd></div>
+      <div><dt>Téléphone</dt><dd><a href="tel:+243810000000">+243 81 000 00 00</a></dd></div>
+      <div><dt>E-mail</dt><dd><a href="mailto:contact@cjjr-kin.cd">contact@cjjr-kin.cd</a></dd></div>
+      <div><dt>WhatsApp</dt><dd><a href="#">+243 99 000 00 00</a></dd></div>
+    </dl>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__in">
+    <div>
+      <div class="footer__brand"><img class="brand__logo brand__logo--lg" src="assets/logo.webp" alt="Logo du Collège Jean-Jacques Rousseau" width="500" height="500" loading="lazy"><span class="brand__name">Collège Jean-Jacques Rousseau</span></div>
+      <p>Établissement agréé par le Ministère de l'Enseignement Primaire, Secondaire et Technique.</p>
+    </div>
+    <nav aria-label="Pied de page" class="footer__nav">
+      <a href="#calendrier">Calendrier</a><a href="#horaire">Horaires</a><a href="#communiques">Communiqués</a><a href="#options">Options</a><a href="#contact">Contact</a>
+    </nav>
+    <p class="footer__copy">© 2026 Collège Jean-Jacques Rousseau. Tous droits réservés.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script data-pplx-inline-edit>
+(function () {
+  if (window === window.top) return;
+
+  const allowedParentOrigins = ["https://www.perplexity.ai","https://perplexity.ai","https://testing.perplexity.ai","https://staging.perplexity.ai","https://*.preview.i.perplexity.ai","http://perplexity.localhost","http://localhost:1420","http://127.0.0.1:1420","http://localhost:3000","http://127.0.0.1:3000","http://localhost:5173","http://127.0.0.1:5173"];
+  const MAX_FONT_BYTES = 500 * 1024;
+  const MAX_TOTAL_FONT_BYTES = 2 * 1024 * 1024;
+  const DEFAULT_LINE_HEIGHT = 16;
+  let scrollForwarding = false;
+  let scrollRaf = 0;
+  let trustedTopOrigin = null;
+
+  // Allow entries like "https://*.preview.i.perplexity.ai" — the wildcard
+  // matches a single DNS label (no dots), so "https://*.foo" cannot stretch
+  // across multiple labels.
+  function matchesAllowedOrigin(origin) {
+    if (!origin) return false;
+    for (const entry of allowedParentOrigins) {
+      if (!entry.includes("*")) {
+        if (entry === origin) return true;
+        continue;
+      }
+      const pattern = new RegExp(
+        "^" +
+          entry.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^.]+") +
+          "$",
+      );
+      if (pattern.test(origin)) return true;
+    }
+    return false;
+  }
+
+  // Trust decision: when the sender is same-origin-visible (event.origin is a
+  // real origin like https://www.perplexity.ai) we trust event.origin directly.
+  // When event.origin is "null" (opaque broker srcdoc), we fall back to the
+  // broker's stamped `parentOrigin` to identify the top window. The fallback
+  // is claim-only — we rely on the browser's native `targetOrigin` enforcement
+  // on the response path (see postToTrustedTop) to ensure replies can't be
+  // delivered to anyone but the actual top window of that claimed origin.
+  function getTrustedParentOrigin(event) {
+    const forwardedParentOrigin =
+      typeof event.data.parentOrigin === "string" ? event.data.parentOrigin : null;
+    const parentOrigin = event.origin === "null" ? forwardedParentOrigin : event.origin;
+    return matchesAllowedOrigin(parentOrigin) ? parentOrigin : null;
+  }
+
+  // All responses go to window.top with targetOrigin = the allowlisted origin.
+  // An attacker that iframes us inside their own null-origin broker can claim
+  // any parentOrigin they like, but the browser will drop the reply whenever
+  // the real top's origin doesn't match — so the screenshot never leaves.
+  function postToTrustedTop(message) {
+    if (!trustedTopOrigin) return;
+    try {
+      window.top.postMessage(message, trustedTopOrigin);
+    } catch (_error) {}
+  }
+
+  const PICK_CAPABILITIES = ["pick"];
+  const PICK_CHAIN_LENGTH = 4;
+  const PICK_MAX_TEXT_CHARS = 120;
+  const PICK_MAX_HTML_CHARS = 300;
+
+  function truncate(value, maxChars) {
+    return value.length > maxChars ? value.slice(0, maxChars - 1) + "…" : value;
+  }
+
+  function isPickableElement(element) {
+    return (
+      element instanceof Element &&
+      element !== document.documentElement &&
+      element !== document.body
+    );
+  }
+
+  function resolvePickTarget(x, y) {
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+    const element = document.elementFromPoint(x, y);
+    return isPickableElement(element) ? element.closest("svg") || element : null;
+  }
+
+  function pickLabel(element) {
+    if (element.id) return element.localName + "#" + element.id;
+    return [element.localName].concat(Array.from(element.classList).slice(0, 2)).join(".");
+  }
+
+  // Only attributes that help find the element in source. data-* values and URL
+  // query strings or fragments can carry tokens.
+  const PICK_ATTRIBUTES = new Set([
+    "id",
+    "class",
+    "name",
+    "type",
+    "role",
+    "alt",
+    "aria-label",
+    "href",
+    "src",
+  ]);
+
+  function pickAttributeValue(attribute) {
+    return attribute.name === "href" || attribute.name === "src"
+      ? attribute.value.split(/[?#]/)[0]
+      : attribute.value;
+  }
+
+  function describePickElement(element) {
+    const chain = [];
+    for (
+      let current = element;
+      isPickableElement(current) && chain.length < PICK_CHAIN_LENGTH;
+      current = current.parentElement
+    ) {
+      chain.unshift(current);
+    }
+    const attributes = Array.from(element.attributes)
+      .filter((attribute) => PICK_ATTRIBUTES.has(attribute.name))
+      .map((attribute) => ` ${attribute.name}="${pickAttributeValue(attribute).replace(/"/g, "&quot;")}"`)
+      .join("");
+    const text = (element.innerText || element.textContent || "").replace(/\s+/g, " ").trim();
+    return {
+      chain: chain.map(pickLabel),
+      html: truncate(`<${element.localName}${attributes}>`, PICK_MAX_HTML_CHARS),
+      text: text ? truncate(text, PICK_MAX_TEXT_CHARS) : undefined,
+    };
+  }
+
+  // Hover asks once per frame, and innerText on a large section forces layout,
+  // so only the rect is re-read while the pointer stays on the same element.
+  // Clicks ask for fresh details since the page may have changed the element.
+  let lastPick = null;
+
+  function describePickTarget(element, fresh) {
+    if (fresh || lastPick?.element !== element) {
+      lastPick = { element, details: describePickElement(element) };
+    }
+    const rect = element.getBoundingClientRect();
+    return {
+      rect: { x: rect.left, y: rect.top, width: rect.width, height: rect.height },
+      ...lastPick.details,
+    };
+  }
+
+  function inlineAll(original, clone) {
+    if (original.nodeType !== 1 || clone.nodeType !== 1) return;
+
+    try {
+      const computedStyle = getComputedStyle(original);
+      // cssText on a computed style is the serialized declaration in modern
+      // Chromium/Safari — a single read beats enumerating ~400 longhand
+      // properties. Firefox returns "" here, so we fall back on empty.
+      const serialized = computedStyle.cssText;
+      if (serialized) {
+        clone.style.cssText = serialized;
+      } else {
+        const parts = new Array(computedStyle.length);
+        for (let index = 0; index < computedStyle.length; index += 1) {
+          const property = computedStyle[index];
+          parts[index] = `${property}:${computedStyle.getPropertyValue(property)};`;
+        }
+        clone.style.cssText = parts.join("");
+      }
+    } catch (_error) {}
+
+    const originalChildren = original.children;
+    const clonedChildren = clone.children;
+    for (
+      let index = 0;
+      index < originalChildren.length && index < clonedChildren.length;
+      index += 1
+    ) {
+      inlineAll(originalChildren[index], clonedChildren[index]);
+    }
+  }
+
+  function extractFontUrl(srcValue) {
+    const matches = [
+      ...srcValue.matchAll(
+        /url\(["']?([^"')]+)["']?\)(?:\s*format\(["']?([^"')]+)["']?\))?/gi,
+      ),
+    ];
+    if (matches.length === 0) return null;
+    const woff2 = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff2"));
+    if (woff2) return woff2[1];
+    const woff = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff"));
+    if (woff) return woff[1];
+    return matches[0][1];
+  }
+
+  // Cache resolved font URL -> data URI across captures. Fonts on a page
+  // essentially never change, and a batch run emits multiple captures back to
+  // back — without this we'd refetch + re-base64 every time.
+  const fontDataUriCache = new Map();
+  const SRC_DECLARATION_RE = /src\s*:\s*[^;}]+/i;
+
+  async function fetchAsDataUri(url) {
+    if (fontDataUriCache.has(url)) return fontDataUriCache.get(url);
+    let dataUri = null;
+    try {
+      const response = await fetch(url, { mode: "cors", credentials: "omit" });
+      if (response.ok) {
+        const blob = await response.blob();
+        if (blob.size <= MAX_FONT_BYTES) {
+          dataUri = await new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onloadend = () =>
+              resolve(typeof reader.result === "string" ? reader.result : null);
+            reader.onerror = () => resolve(null);
+            reader.readAsDataURL(blob);
+          });
+        }
+      }
+    } catch (_error) {
+      dataUri = null;
+    }
+    fontDataUriCache.set(url, dataUri);
+    return dataUri;
+  }
+
+  function collectFontFaceRuleTexts() {
+    const rules = [];
+    for (const sheet of document.styleSheets) {
+      let cssRules;
+      try {
+        cssRules = sheet.cssRules;
+      } catch (_error) {
+        continue;
+      }
+      if (!cssRules) continue;
+      for (const rule of cssRules) {
+        const cssText = rule.cssText || "";
+        if (cssText.startsWith("@font-face")) rules.push(cssText);
+      }
+    }
+    return rules;
+  }
+
+  async function buildInlinedFontCss() {
+    const ruleTexts = collectFontFaceRuleTexts();
+    if (ruleTexts.length === 0) return null;
+
+    const resolved = ruleTexts.map((cssText) => {
+      if (!SRC_DECLARATION_RE.test(cssText)) return null;
+      const srcMatch = cssText.match(/src\s*:\s*([^;}]+)[;}]/i);
+      if (!srcMatch) return null;
+      const url = extractFontUrl(srcMatch[1]);
+      if (!url) return null;
+      try {
+        return { cssText, url: new URL(url, document.baseURI).href };
+      } catch (_error) {
+        return null;
+      }
+    });
+
+    const dataUris = await Promise.all(
+      resolved.map((entry) => (entry ? fetchAsDataUri(entry.url) : Promise.resolve(null))),
+    );
+
+    const inlined = [];
+    let totalBytes = 0;
+    for (let index = 0; index < resolved.length; index += 1) {
+      const entry = resolved[index];
+      const dataUri = dataUris[index];
+      if (!entry || !dataUri) continue;
+      const approxBytes = dataUri.length * 0.75;
+      if (totalBytes + approxBytes > MAX_TOTAL_FONT_BYTES) break;
+      totalBytes += approxBytes;
+      inlined.push(entry.cssText.replace(SRC_DECLARATION_RE, `src: url("${dataUri}")`));
+    }
+    return inlined.length > 0 ? inlined.join("\n") : null;
+  }
+
+  function stripExternal(clone) {
+    const images = clone.querySelectorAll("img");
+    for (let index = 0; index < images.length; index += 1) {
+      const src = images[index].getAttribute("src");
+      if (src && !src.startsWith("data:")) images[index].removeAttribute("src");
+    }
+
+    const elements = clone.querySelectorAll("*");
+    for (let index = 0; index < elements.length; index += 1) {
+      const style = elements[index].style.cssText;
+      if (style && style.includes("url(")) {
+        elements[index].style.cssText = style.replace(
+          /url\(["']?(?!data:)[^)"']*["']?\)/gi,
+          "none",
+        );
+      }
+    }
+  }
+
+  function emitScroll() {
+    scrollRaf = 0;
+    if (!scrollForwarding) return;
+    postToTrustedTop({
+      type: "INLINE_EDIT_SCROLL",
+      scrollX: window.scrollX,
+      scrollY: window.scrollY,
+      capabilities: PICK_CAPABILITIES,
+    });
+  }
+
+  window.addEventListener(
+    "scroll",
+    function () {
+      if (!scrollForwarding || scrollRaf) return;
+      scrollRaf = requestAnimationFrame(emitScroll);
+    },
+    { passive: true, capture: true },
+  );
+
+  async function handleCaptureRequest(event) {
+    const requestId = event.data.requestId;
+    const scrollX = window.scrollX;
+    const scrollY = window.scrollY;
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+
+    function postResult(dataUrl) {
+      postToTrustedTop({
+        type: "INLINE_EDIT_SCREENSHOT_RESULT",
+        requestId,
+        dataUrl,
+        scrollX,
+        scrollY,
+      });
+    }
+
+    try {
+      // Wait for any pending web fonts to resolve so both inline metrics and
+      // the @font-face inlining below see the same loaded faces.
+      if (document.fonts && document.fonts.ready) {
+        try {
+          await document.fonts.ready;
+        } catch (_error) {}
+      }
+
+      const clone = document.documentElement.cloneNode(true);
+      inlineAll(document.documentElement, clone);
+
+      const removedNodes = clone.querySelectorAll("script,link[rel=\"stylesheet\"],style");
+      for (let index = 0; index < removedNodes.length; index += 1) {
+        removedNodes[index].remove();
+      }
+
+      stripExternal(clone);
+
+      // Re-embed web fonts as data-URI @font-face rules so the SVG rasterizer
+      // can resolve them — external font URLs aren't fetched during
+      // foreignObject rendering, which would otherwise force a fallback face
+      // and change text metrics.
+      const inlinedFontCss = await buildInlinedFontCss();
+      if (inlinedFontCss) {
+        const styleEl = document.createElement("style");
+        styleEl.textContent = inlinedFontCss;
+        const head = clone.querySelector("head");
+        if (head) head.appendChild(styleEl);
+        else clone.insertBefore(styleEl, clone.firstChild);
+      }
+
+      const html = new XMLSerializer().serializeToString(clone);
+      const svg =
+        `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">` +
+        '<foreignObject width="100%" height="100%">' +
+        `<div xmlns="http://www.w3.org/1999/xhtml" style="width:${width}px;height:${height}px;overflow:hidden">` +
+        `<div style="position:relative;left:-${scrollX}px;top:-${scrollY}px">` +
+        html +
+        "</div></div></foreignObject></svg>";
+      const svgUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+      const image = new Image();
+      image.onload = function () {
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        canvas.getContext("2d").drawImage(image, 0, 0);
+        postResult(canvas.toDataURL("image/png"));
+      };
+      image.onerror = function () {
+        postResult(null);
+      };
+      image.src = svgUrl;
+    } catch (_error) {
+      postResult(null);
+    }
+  }
+
+  window.addEventListener("message", function (event) {
+    if (!event.data) return;
+    // Only accept messages from the direct parent frame. Blocks sibling /
+    // unrelated-window postMessage senders that could otherwise reach us.
+    if (event.source !== window.parent) return;
+
+    const trustedParentOrigin = getTrustedParentOrigin(event);
+    if (!trustedParentOrigin) return;
+    trustedTopOrigin = trustedParentOrigin;
+
+    if (event.data.type === "INLINE_EDIT_PICK") {
+      const element = resolvePickTarget(event.data.x, event.data.y);
+      postToTrustedTop({
+        type: "INLINE_EDIT_PICK_RESULT",
+        seq: event.data.seq,
+        target: element ? describePickTarget(element, event.data.fresh === true) : null,
+      });
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_START") {
+      scrollForwarding = true;
+      emitScroll();
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_STOP") {
+      scrollForwarding = false;
+      if (scrollRaf) cancelAnimationFrame(scrollRaf);
+      scrollRaf = 0;
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_BY") {
+      const { deltaX, deltaY, deltaMode } = event.data;
+      if (!scrollForwarding || !Number.isFinite(deltaX) || !Number.isFinite(deltaY)) return;
+      if (deltaMode !== 0 && deltaMode !== 1 && deltaMode !== 2) return;
+      const lineHeight =
+        parseFloat(getComputedStyle(document.documentElement).lineHeight) || DEFAULT_LINE_HEIGHT;
+      const scaleX = deltaMode === 1 ? lineHeight : deltaMode === 2 ? window.innerWidth : 1;
+      const scaleY = deltaMode === 1 ? lineHeight : deltaMode === 2 ? window.innerHeight : 1;
+      // The selection overlay receives the wheel event instead of this iframe.
+      // Instant scrolling preserves trackpad deltas even on smooth-scroll sites.
+      window.scrollBy({ left: deltaX * scaleX, top: deltaY * scaleY, behavior: "instant" });
+      emitScroll();
+      return;
+    }
+
+    if (event.data.type !== "INLINE_EDIT_CAPTURE_REQUEST") return;
+
+    handleCaptureRequest(event);
+  });
+})();
+
+
+</script></body>
+</html>
