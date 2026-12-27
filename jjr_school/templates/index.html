@@ -47,3 +47,63 @@
 <!-- CONNEXION AU JAVASCRIPT -->
 <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
 
+<section class="section" id="calendrier">
+  <div class="wrap">
+    <div class="section__head section__head--row">
+      <div>
+        <p class="eyebrow">Année scolaire 2026–2027</p>
+        <h2 class="h2">Calendrier scolaire.</h2>
+      </div>
+      <p class="section__note">Dates indicatives, conformes au calendrier officiel du Ministère de l'EPST. Toute modification est annoncée par communiqué.</p>
+    </div>
+
+    <div class="cal">
+      <div class="cal__month" aria-live="polite">
+        <div class="cal__bar">
+          <button class="cal__nav" id="calPrev" type="button" aria-label="Mois précédent">&#8249;</button>
+          <h3 class="cal__title" id="calTitle">Novembre 2026</h3>
+          <button class="cal__nav" id="calNext" type="button" aria-label="Mois suivant">&#8250;</button>
+        </div>
+        <div class="cal__grid" id="calGrid" role="grid" aria-labelledby="calTitle"></div>
+        <ul class="cal__legend">
+          <li><i class="dot dot--cours"></i>Rentrée / reprise</li>
+          <li><i class="dot dot--exam"></i>Examens</li>
+          <li><i class="dot dot--conge"></i>Congés</li>
+          <li><i class="dot dot--ferie"></i>Jour férié</li>
+          <li><i class="dot dot--event"></i>Événement</li>
+        </ul>
+        <ul class="cal__events" id="calEvents" aria-label="Événements du mois"></ul>
+      </div>
+
+      <div class="terms">
+        <article class="term">
+          <header><span class="term__n">1er trimestre</span><span class="term__d">1 sept. – 18 déc. 2026</span></header>
+          <ul>
+            <li><time>01/09</time>Rentrée scolaire</li>
+            <li><time>30/10</time>Remise des bulletins de la 1re période</li>
+            <li><time>07–18/12</time>Examens du 1er trimestre</li>
+            <li><time>21/12 – 01/01</time>Vacances de Noël et Nouvel An</li>
+          </ul>
+        </article>
+        <article class="term">
+          <header><span class="term__n">2e trimestre</span><span class="term__d">4 janv. – 26 mars 2027</span></header>
+          <ul>
+            <li><time>04/01</time>Reprise des cours</li>
+            <li><time>16–17/01</time>Jours fériés (Héros nationaux)</li>
+            <li><time>15–26/03</time>Examens du 2e trimestre</li>
+            <li><time>29/03 – 09/04</time>Vacances de Pâques</li>
+          </ul>
+        </article>
+        <article class="term">
+          <header><span class="term__n">3e trimestre</span><span class="term__d">12 avr. – 2 juil. 2027</span></header>
+          <ul>
+            <li><time>12/04</time>Reprise des cours</li>
+            <li><time>01/05 · 17/05</time>Jours fériés</li>
+            <li><time>juin</time>ENAFEP, TENASOSP et Examen d'État</li>
+            <li><time>02/07</time>Proclamation des résultats et fin d'année</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
