@@ -1,131 +1,115 @@
+```javascript
 (function () {
-
     "use strict";
 
-    var csrf = document.body.dataset.csrf;
+    // =====================================
+    // CONFIGURATION
+    // =====================================
 
-    // ==============================
+    var csrf = document.body.dataset.csrf || "";
+
+    // =====================================
     // REQUÊTES POST
-    // ==============================
+    // =====================================
 
     function post(url, body) {
-
         return fetch(url, {
-
             method: "POST",
-
             headers: {
                 "Content-Type": "application/json",
-                "X-CSRF-Token": csrf || ""
+                "X-CSRF-Token": csrf
             },
-
             body: JSON.stringify(body || {}),
-
             credentials: "same-origin"
-
-        }).then(function (r) {
-
-            return r.json().then(function (d) {
-
-                d.ok_status = r.ok;
-
-                return d;
-
+        }).then(function (response) {
+            return response.json().then(function (data) {
+                data.ok_status = response.ok;
+                return data;
             });
-
         });
-
     }
 
-    // ==============================
-    // MENU BURGER
-    // ==============================
+    // =====================================
+    // MENU DE NAVIGATION
+    // =====================================
 
     var burger = document.getElementById("burger");
     var menu = document.getElementById("menu");
 
     if (burger && menu) {
-
         burger.addEventListener("click", function () {
-
             var open = menu.classList.toggle("open");
 
             burger.setAttribute("aria-expanded", String(open));
-
         });
 
+        menu.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                menu.classList.remove("open");
+                burger.setAttribute("aria-expanded", "false");
+            });
+        });
+
+        document.addEventListener("click", function (event) {
+            if (
+                !menu.contains(event.target) &&
+                !burger.contains(event.target)
+            ) {
+                menu.classList.remove("open");
+                burger.setAttribute("aria-expanded", "false");
+            }
+        });
     }
 
-    // ==============================
-    // CONFIRMATION FORMULAIRES
-    // ==============================
+    // =====================================
+    // CONFIRMATION DES FORMULAIRES
+    // =====================================
 
-    document.addEventListener("submit", function (e) {
+    document.addEventListener("submit", function (event) {
+        var message = event.target.dataset &&
+                      event.target.dataset.confirm;
 
-        var msg = e.target.dataset && e.target.dataset.confirm;
-
-        if (msg && !window.confirm(msg)) {
-
-            e.preventDefault();
-
+        if (message && !window.confirm(message)) {
+            event.preventDefault();
         }
-
     });
 
-    // ==============================
-    // LIKES ET SUPPRESSION
-    // ==============================
+    // =====================================
+    // LIKES ET SUPPRESSION DES COMMENTAIRES
+    // =====================================
 
-    document.addEventListener("click", function (e) {
-
-        var like = e.target.closest(".like-btn");
+    document.addEventListener("click", function (event) {
+        var like = event.target.closest(".like-btn");
 
         if (like) {
-
             post("/api/posts/" + like.dataset.id + "/like")
-
-                .then(function (d) {
-
-                    if (!d.ok_status) {
-
-                        alert(d.error || "Erreur");
-
+                .then(function (data) {
+                    if (!data.ok_status) {
+                        alert(data.error || "Erreur");
                         return;
-
                     }
 
-                    like.classList.toggle("liked", d.liked);
+                    like.classList.toggle("liked", data.liked);
 
                     var count = like.querySelector(".like-count");
 
                     if (count) {
-                        count.textContent = d.count;
+                        count.textContent = data.count;
                     }
-
                 })
-
                 .catch(function () {
-
                     alert("Erreur de connexion.");
-
                 });
-
         }
 
-        var del = e.target.closest(".del-comment");
+        var del = event.target.closest(".del-comment");
 
         if (del && window.confirm("Supprimer ce commentaire ?")) {
-
             post("/api/comments/" + del.dataset.id + "/delete")
-
-                .then(function (d) {
-
-                    if (!d.ok_status) {
-
-                        alert(d.error || "Erreur");
-
+                .then(function (data) {
+                    if (!data.ok_status) {
+                        alert(data.error || "Erreur");
                         return;
-
                     }
 
                     var comment = del.closest(".comment");
@@ -134,121 +118,83 @@
                         comment.remove();
                     }
 
-                    document.querySelectorAll(".comment-count").forEach(function (n) {
-
-                        n.textContent = d.count;
-
-                    });
-
+                    document.querySelectorAll(".comment-count")
+                        .forEach(function (element) {
+                            element.textContent = data.count;
+                        });
                 })
-
                 .catch(function () {
-
                     alert("Erreur de connexion.");
-
                 });
-
         }
-
     });
 
-    // ==============================
+    // =====================================
     // AJOUT DE COMMENTAIRES
-    // ==============================
+    // =====================================
 
     var form = document.getElementById("comment-form");
 
     if (form) {
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();
 
-        form.addEventListener("submit", function (e) {
-
-            e.preventDefault();
-
-            var err = document.getElementById("comment-error");
-
-            var ta = form.querySelector("textarea");
-
+            var error = document.getElementById("comment-error");
+            var textarea = form.querySelector("textarea");
             var comments = document.getElementById("comments");
 
-            if (!ta || !comments || !err) return;
+            if (!textarea || !comments || !error) return;
 
-            err.textContent = "";
+            error.textContent = "";
 
             post("/api/posts/" + form.dataset.id + "/comments", {
-
-                content: ta.value
-
+                content: textarea.value
             })
-
-            .then(function (d) {
-
-                if (!d.ok_status) {
-
-                    err.textContent = d.error || "Erreur";
-
+            .then(function (data) {
+                if (!data.ok_status) {
+                    error.textContent = data.error || "Erreur";
                     return;
-
                 }
 
                 var box = document.createElement("div");
-
                 box.className = "comment";
 
-                var s = document.createElement("strong");
+                var author = document.createElement("strong");
+                author.textContent = data.author;
 
-                s.textContent = d.author;
+                var date = document.createElement("span");
+                date.className = "muted";
+                date.textContent = " " + data.created_at;
 
-                var t = document.createElement("span");
+                var content = document.createElement("p");
+                content.className = "content";
+                content.textContent = data.content;
 
-                t.className = "muted";
+                var button = document.createElement("button");
+                button.className = "btn btn-danger del-comment";
+                button.type = "button";
+                button.dataset.id = data.id;
+                button.textContent = "Supprimer";
 
-                t.textContent = " " + d.created_at;
-
-                var p = document.createElement("p");
-
-                p.className = "content";
-
-                p.textContent = d.content;
-
-                var b = document.createElement("button");
-
-                b.className = "btn btn-danger del-comment";
-
-                b.type = "button";
-
-                b.dataset.id = d.id;
-
-                b.textContent = "Supprimer";
-
-                box.append(s, t, p, b);
-
+                box.append(author, date, content, button);
                 comments.appendChild(box);
 
-                ta.value = "";
+                textarea.value = "";
 
-                document.querySelectorAll(".comment-count").forEach(function (n) {
-
-                    n.textContent = d.count;
-
-                });
-
+                document.querySelectorAll(".comment-count")
+                    .forEach(function (element) {
+                        element.textContent = data.count;
+                    });
             })
-
             .catch(function () {
-
-                err.textContent = "Erreur de connexion.";
-
+                error.textContent = "Erreur de connexion.";
             });
-
         });
-
     }
 
- /* =================================
-   DIAPORAMA DE LA PAGE D'ACCUEIL
-================================= */
-
-(function () {
+    // =====================================
+    // DIAPORAMA DE LA PAGE D'ACCUEIL
+    // =====================================
 
     var slides = document.querySelectorAll(
         ".background-slider .slide"
@@ -256,69 +202,54 @@
 
     var images = window.imagesAccueil || [];
 
-    if (slides.length === 0 || images.length === 0) {
-        console.error("Diaporama : images ou éléments HTML introuvables.");
-        return;
-    }
+    if (slides.length && images.length) {
+        var total = Math.min(slides.length, images.length);
+        var index = 0;
 
-    var nombreImages = Math.min(slides.length, images.length);
-
-    var index = 0;
-
-    slides.forEach(function (slide, i) {
-
-        if (i < nombreImages) {
-
-            slide.style.backgroundImage =
-                'url("' + images[i] + '")';
-
-        }
-
-        slide.classList.toggle("active", i === 0);
-
-    });
-
-    if (nombreImages > 1) {
-
-        setInterval(function () {
-
-            slides[index].classList.remove("active");
-
-            index = (index + 1) % nombreImages;
-
-            slides[index].classList.add("active");
-
-        }, 4000);
-
-    }
-
-})();
-    // ==============================
-    // VÉRIFICATION INSCRIPTION
-    // ==============================
-
-    var reg = document.getElementById("register-form");
-
-    if (reg) {
-
-        reg.addEventListener("submit", function (e) {
-
-            var p1 = document.getElementById("password");
-
-            var p2 = document.getElementById("password2");
-
-            if (!p1 || !p2) return;
-
-            if (p1.value !== p2.value) {
-
-                e.preventDefault();
-
-                alert("Les mots de passe ne correspondent pas.");
-
+        slides.forEach(function (slide, i) {
+            if (i < total) {
+                slide.style.backgroundImage =
+                    'url("' + images[i] + '")';
             }
 
+            slide.classList.toggle("active", i === 0);
         });
 
+        var reducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+        if (total > 1 && !reducedMotion) {
+            window.setInterval(function () {
+                slides[index].classList.remove("active");
+
+                index = (index + 1) % total;
+
+                slides[index].classList.add("active");
+            }, 4000);
+        }
+    }
+
+    // =====================================
+    // VÉRIFICATION DE L'INSCRIPTION
+    // =====================================
+
+    var registerForm = document.getElementById("register-form");
+
+    if (registerForm) {
+        registerForm.addEventListener("submit", function (event) {
+            var password = document.getElementById("password");
+            var password2 = document.getElementById("password2");
+
+            if (!password || !password2) return;
+
+            if (password.value !== password2.value) {
+                event.preventDefault();
+
+                alert("Les mots de passe ne correspondent pas.");
+            }
+        });
     }
 
 })();
+```
